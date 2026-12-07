@@ -1,12 +1,12 @@
 # Stack
 
-Snapshot **2026-09-25**. This is the map of tools and packages this tree actually builds, vendors, or runs. Each row names the pin in git, how that layer is used, and the latest stable official docs on the snapshot date. CI checks that this file still names the in-repo pins. It does not fetch release pages.
+Snapshot **2026-12-07**. This is the map of tools and packages this tree actually builds, vendors, or runs. Each row names the pin in git, how that layer is used, and the latest stable official docs on the snapshot date. CI checks that this file still names the in-repo pins. It does not fetch release pages.
 
 Workspace label in `pixi.toml` is `0.4.0`. `proto/package.json` is `0.3.0` and lists no npm dependencies. Those strings are names, not solved packages.
 
 ## Open these first
 
-1. [Mojo — get started](https://mojolang.org/docs/manual/get-started/) (latest stable docs, **1.1.0**). The lock solves **1.0.0**: [Mojo 1.0.0 get started](https://mojolang.org/1.0.0/docs/manual/get-started/).
+1. [Mojo — get started](https://mojolang.org/docs/manual/get-started/) (latest stable docs, **1.2.0**). The lock solves **1.0.0**: [Mojo 1.0.0 get started](https://mojolang.org/1.0.0/docs/manual/get-started/).
 2. [Calling Mojo from Python](https://mojolang.org/docs/manual/python/mojo-from-python/) — `tools/sable_mojo.py` loads `native/mojo/sable_kern.mojo` through `mojo.importer`.
 3. [`simd_width_of`](https://mojolang.org/docs/std/sys/info/simd_width_of/) — hardware SIMD width for NCC / moments.
 4. [Pixi lock file](https://pixi.sh/latest/workspace/lock_file/) and [manifest](https://pixi.sh/latest/reference/pixi_manifest/).
@@ -20,29 +20,30 @@ Workspace label in `pixi.toml` is `0.4.0`. `proto/package.json` is `0.3.0` and l
 
 Latest stable means the current stable release on the vendor's own channel (not nightly, not rc). Node publishes both an Active LTS and a Current line; both are listed.
 
-| Layer | In this tree | Latest stable on 2026-09-25 | Drift |
+| Layer | In this tree | Latest stable on 2026-12-07 | Drift |
 | --- | --- | --- | --- |
-| Pixi | CLI unpinned. CI uses `prefix-dev/setup-pixi@v0.8.8` and does not set `pixi-version`. Lock schema header is `version: 6`. | [Pixi 0.81.0](https://github.com/prefix-dev/pixi/releases/tag/v0.81.0) (2026-09-15). Action [v0.10.2](https://github.com/prefix-dev/setup-pixi/releases/tag/v0.10.2) (2026-08-28). | Action tag is behind. The Pixi binary CI installs follows that action's default. |
-| Mojo | `pixi.toml`: `>=1.0.0b2,<2`. Lock: `mojo-1.0.0`, `mojo-compiler-1.0.0`, `mojo-python-1.0.0` on `https://conda.modular.com/max/` plus conda-forge. Platforms `linux-64`, `osx-arm64`. | [1.1.0](https://mojolang.org/releases/v1.1.0/) (2026-09-17). Nightly is `1.2.0.dev…`, not a pin. | Lock is one stable release behind. The manifest range already accepts 1.1.x. |
-| Python | `>=3.12,<3.15`. Lock: `python-3.14.7`. | [3.14.7](https://docs.python.org/3.14/) (2026-08-05), newest stable series. | Solved interpreter matches. 3.12 and 3.13 remain inside the manifest range; the lock chose 3.14.7. |
-| Three.js | Vendored `proto/vendor/three.module.js`, `REVISION = '170'` (npm `three@0.170.0`, 2024-10-31). | [0.186.1 / r186](https://github.com/mrdoob/three.js/releases) (2026-09-24). Docs: [threejs.org/docs](https://threejs.org/docs/). | Sixteen revisions. Client imports the vendored module only. |
-| MediaPipe Tasks Vision | Vendored `@mediapipe/tasks-vision@0.10.21` (published 2025-02-06) plus Hand Landmarker `float16/1`. CDN fallback in `proto/hands.js` is the same JS pin. | npm `latest`: [@mediapipe/tasks-vision@1.0.1](https://www.npmjs.com/package/@mediapipe/tasks-vision) (2026-07-31). npm `nightly` `1.1.0-rc.20260924` is not stable. Guide: [Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker). | JS/WASM package is a major behind. Official model table still serves `float16/1`. |
-| CMake | `cmake_minimum_required(VERSION 3.16)`. CI `apt` installs distro `cmake`. | [4.4.3](https://cmake.org/download/) (2026-08-25). | 3.16 is a floor. The image's CMake is the one that builds. |
-| C++ compiler | C++17 (`CMAKE_CXX_STANDARD 17`, `run_cv_tests.sh -std=c++17`). Prefer `g++`. `clang++` is the fallback. No compiler version pin. | [GCC 16.2.0](https://gcc.gnu.org/gcc-16/) (2026-08-07). [LLVM/Clang 23.1.2](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.2) (2026-09-22). | The language standard is the pin. |
-| Node.js | `tools/ci.sh` runs `node --check` on proto scripts when `node` exists. No version pin. | Active LTS [24.21.0](https://nodejs.org/en/about/previous-releases). Current [26.10.0](https://nodejs.org/docs/latest/api/) (2026-09-22). `--check`: [CLI](https://nodejs.org/docs/latest-v24.x/api/cli.html#--check). | Syntax check only. |
+| Pixi | CLI unpinned. CI uses `prefix-dev/setup-pixi@v0.8.8` and does not set `pixi-version`. Lock schema header is `version: 6`. | [Pixi 0.86.0](https://github.com/prefix-dev/pixi/releases/tag/v0.86.0) (2026-12-03). Action [v0.11.3](https://github.com/prefix-dev/setup-pixi/releases/tag/v0.11.3) (2026-11-01). | Action tag is behind (v0.8.8 vs v0.11.3). The Pixi binary CI installs follows that action's default. |
+| Mojo | `pixi.toml`: `>=1.0.0b2,<2`. Lock: `mojo-1.0.0`, `mojo-compiler-1.0.0`, `mojo-python-1.0.0` on `https://conda.modular.com/max/` plus conda-forge. Platforms `linux-64`, `osx-arm64`. | [1.2.0](https://mojolang.org/releases/v1.2.0/) (2026-10-22). Nightly is not a pin. | Lock is two stable releases behind (1.0.0 vs 1.2.0). The manifest range already accepts 1.2.x. |
+| Python | `>=3.12,<3.15`. Lock: `python-3.14.7`. | [3.15.2](https://www.python.org/downloads/release/python-3152/) (2026-10-25), newest stable series. 3.14 line: 3.14.10. | Lock `3.14.7` is behind 3.14.10. Manifest `<3.15` excludes 3.15, so a move to 3.15 needs a range change. |
+| Three.js | Vendored `proto/vendor/three.module.js`, `REVISION = '170'` (npm `three@0.170.0`, 2024-10-31). | [0.187.0 / r187](https://github.com/mrdoob/three.js/releases/tag/r187) (2026-10-30). Docs: [threejs.org/docs](https://threejs.org/docs/). | Seventeen revisions. Client imports the vendored module only. |
+| MediaPipe Tasks Vision | Vendored `@mediapipe/tasks-vision@0.10.21` (published 2025-02-06) plus Hand Landmarker `float16/1`. CDN fallback in `proto/hands.js` is the same JS pin. | npm `latest`: [@mediapipe/tasks-vision@1.3.0](https://www.npmjs.com/package/@mediapipe/tasks-vision). Guide: [Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker). Model table still lists `float16/1`. | JS/WASM package is a major behind (0.10.21 vs 1.3.0). |
+| CMake | `cmake_minimum_required(VERSION 3.16)`. CI `apt` installs distro `cmake`. | [4.5.1](https://cmake.org/download/) (2026-11-19). | 3.16 is a floor. The image's CMake is the one that builds. |
+| C++ compiler | C++17 (`CMAKE_CXX_STANDARD 17`, `run_cv_tests.sh -std=c++17`). Prefer `g++`. `clang++` is the fallback. No compiler version pin. | [GCC 16.2.0](https://gcc.gnu.org/gcc-16/) (2026-08-07). [LLVM/Clang 23.1.7](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.7) (2026-12-02). | The language standard is the pin. |
+| Node.js | `tools/ci.sh` runs `node --check` on proto scripts when `node` exists. No version pin. | Active LTS [26.14.0](https://nodejs.org/docs/latest-v26.x/api/) (2026-11-30). Maintenance LTS 24.23.0 and 22.23.5. `--check`: [CLI](https://nodejs.org/docs/latest-v26.x/api/cli.html#--check). | Syntax check only. |
 | `actions/checkout` | `actions/checkout@v5` in CI and release. | [v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) (2026-07-20). | Major tag is behind. `@v5` still floats inside v5. |
-| GitHub-hosted runner | `ubuntu-latest`. | On this date the label is [Ubuntu 24.04](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md). Ubuntu 26.04 is GA; `ubuntu-latest` migrates [2026-10-19 through 2026-11-19](https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/). | The label will move. Workflows do not pin `ubuntu-24.04`. |
-| Blender | Optional. `art/blender/build_sable_kit.py` says Blender 4.x. Not in CI. | [5.2.2 LTS](https://www.blender.org/releases/) (2026-09-15). [4.5.14 LTS](https://www.blender.org/releases/) is also active. API: [docs.blender.org/api/current](https://docs.blender.org/api/current/). | Comment still says 4.x. |
-| GitHub CLI | Release workflow calls `gh`. Binary comes from the runner. | [2.101.0](https://github.com/cli/cli/releases/tag/v2.101.0) (2026-09-15). Manual: [cli.github.com](https://cli.github.com/manual/). | Unpinned. |
+| GitHub-hosted runner | `ubuntu-latest`. | On this date `ubuntu-latest` is [Ubuntu 26.04](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md) (migration from 24.04 ran 2026-10-19 through 2026-11-19). | The label has moved. Workflows do not pin a version, so CI now runs on 26.04. |
+| Blender | Optional. `art/blender/build_sable_kit.py` says Blender 4.x. Not in CI. | [5.2.5 LTS](https://www.blender.org/releases/) (2026-11-24). 5.3.0 (2026-11-10) is not LTS. 4.5 LTS is also active. API: [docs.blender.org/api/current](https://docs.blender.org/api/current/). | Comment still says 4.x. |
+| GitHub CLI | Release workflow calls `gh`. Binary comes from the runner. | [2.106.1](https://github.com/cli/cli/releases/tag/v2.106.1) (2026-12-04). Manual: [cli.github.com](https://cli.github.com/manual/). | Unpinned. |
 
 ### Notable drift
 
-- **Three.js r170 → r186** and **MediaPipe 0.10.21 → 1.0.1** are the large client gaps. Both are vendored on purpose. A refresh is a separate change from this document.
-- **Mojo lock 1.0.0 → 1.1.0.** Kernels already spell `def` and `comptime`. Mojo 1.1 removed the older `fn` / `@parameter if` spellings ([1.1.0 notes](https://mojolang.org/releases/v1.1.0/)). That is not a tested bump; `pixi update` plus `pixi run test-aim` belongs in its own PR.
-- **Actions:** `actions/checkout@v5` vs v7.0.1, `prefix-dev/setup-pixi@v0.8.8` vs v0.10.2.
-- **Python 3.14.7 matches** the latest stable CPython.
+- **Three.js r170 → r187** and **MediaPipe 0.10.21 → 1.3.0** are the large client gaps. Both are vendored on purpose. A refresh is a separate change from this document.
+- **Mojo lock 1.0.0 → 1.2.0.** Kernels already spell `def` and `comptime`. Mojo 1.1 removed the older `fn` / `@parameter if` spellings ([1.1.0 notes](https://mojolang.org/releases/v1.1.0/)). That is not a tested bump; `pixi update` plus `pixi run test-aim` belongs in its own PR.
+- **Actions:** `actions/checkout@v5` vs v7.0.1, `prefix-dev/setup-pixi@v0.8.8` vs v0.11.3.
+- **Python lock 3.14.7** is behind 3.14.10, and CPython 3.15.2 is the newest series (outside the `<3.15` range).
+- **`ubuntu-latest` is now Ubuntu 26.04**; CI no longer runs on 24.04.
 - **CMake 3.16** is the minimum the lists accept, not the compiler CI runs.
-- **Blender 4.x** in the art script vs **5.2.2 LTS**. The script is optional and outside CI.
+- **Blender 4.x** in the art script vs **5.2.5 LTS**. The script is optional and outside CI.
 
 ## How this tree uses each layer
 
