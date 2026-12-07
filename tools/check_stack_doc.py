@@ -2,7 +2,7 @@
 """STACK.md exists and still names the pins this tree actually solves.
 
 Reads the work tree only. Does not fetch release pages. The SNAPSHOT_MARKERS
-tuple is the 2026-09-25 latest-stable column; edit it in the same commit as
+tuple is the 2026-12-07 latest-stable column; edit it in the same commit as
 docs/STACK.md.
 """
 
@@ -23,23 +23,23 @@ HEADINGS = (
 
 # Written snapshot. Not a live query.
 SNAPSHOT_MARKERS = (
-    "2026-09-25",
-    "0.81.0",
-    "v0.10.2",
-    "1.1.0",
-    "0.186.1",
-    "r186",
-    "@mediapipe/tasks-vision@1.0.1",
-    "4.4.3",
+    "2026-12-07",
+    "0.86.0",
+    "v0.11.3",
+    "1.2.0",
+    "0.187.0",
+    "r187",
+    "@mediapipe/tasks-vision@1.3.0",
+    "4.5.1",
     "16.2.0",
-    "23.1.2",
-    "24.21.0",
-    "26.10.0",
+    "23.1.7",
+    "26.14.0",
+    "3.15.2",
     "v7.0.1",
-    "5.2.2",
-    "2.101.0",
+    "5.2.5",
+    "2.106.1",
     "float16/1",
-    "Ubuntu 24.04",
+    "Ubuntu 26.04",
 )
 
 
